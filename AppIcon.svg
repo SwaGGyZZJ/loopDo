@@ -1,0 +1,25 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF8F4"/>
+      <stop offset="100%" stop-color="#F0EDE8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="224" fill="url(#bg)"/>
+  
+  <!-- Circle ring (timer) -->
+  <circle cx="512" cy="460" r="280" stroke="#C44838" stroke-width="48" fill="none" stroke-linecap="round" stroke-dasharray="1400 360" transform="rotate(-90 512 460)"/>
+  
+  <!-- Timer hand -->
+  <line x1="512" y1="460" x2="512" y2="280" stroke="#2C2825" stroke-width="36" stroke-linecap="round"/>
+  
+  <!-- Center dot -->
+  <circle cx="512" cy="460" r="28" fill="#2C2825"/>
+  
+  <!-- Loop arrow (represents "Loop" in LoopDo) -->
+  <path d="M 380 760 Q 512 820 644 760" stroke="#C44838" stroke-width="36" fill="none" stroke-linecap="round"/>
+  <path d="M 620 740 L 660 762 L 636 800" stroke="#C44838" stroke-width="36" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Leaf accent (growth/一万小时) -->
+  <path d="M 512 200 Q 540 160 520 120 Q 490 160 512 200 Z" fill="#2F7D43" opacity="0.7"/>
+</svg>

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#dc3f2d" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="LoopDo" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>LoopDo</title>
+    <meta name="description" content="Closed-loop TODO and Pomodoro execution console" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="stylesheet" href="./styles.css?v=8" />
+  </head>
+  <body>
+    <main class="appShell">
+      <header class="topBar">
+        <div>
+          <p class="eyebrow">Focus timer</p>
+          <h1>LoopDo</h1>
+        </div>
+        <button class="iconButton" id="resetDemoButton" type="button" aria-label="重置示例数据" title="重置示例数据">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v6h6"/></svg>
+        </button>
+      </header>
+
+      <section class="timerPanel" aria-labelledby="timerTitle">
+        <div class="sectionHead">
+          <div>
+            <p class="eyebrow">Pomodoro</p>
+            <h2 id="timerTitle">把时间投到一件事</h2>
+          </div>
+          <span class="stageBadge" id="timerStageBadge">投入</span>
+        </div>
+
+        <div class="tomatoHero" aria-hidden="true">
+          <span class="tomatoLeaf leafLeft"></span>
+          <span class="tomatoLeaf leafRight"></span>
+          <span class="tomatoShine"></span>
+          <div class="timerTime" id="timerTime">25:00</div>
+        </div>
+
+        <p class="mainlineStrip" id="mainlineStrip">今日主线：TODOmvp</p>
+        <article class="nowAction">
+          <span>现在做</span>
+          <strong id="nowTaskTitle">选择事情类型</strong>
+          <p id="nowNextAction">选定方向后，开一个 10 或 25 分钟番茄钟。</p>
+        </article>
+
+        <div class="timerMeta" id="timerMeta">选择任务后开始</div>
+
+        <div class="durationGroup quickDurations" role="group" aria-label="常用番茄钟时长">
+          <button class="durationButton" data-minutes="10" type="button">10m</button>
+          <button class="durationButton active" data-minutes="25" type="button">25m</button>
+        </div>
+
+        <div class="timerActions">
+          <button class="primaryButton" id="startPauseButton" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <span>开始</span>
+          </button>
+          <button class="secondaryButton" id="finishButton" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>结束复盘</span>
+          </button>
+        </div>
+
+        <details class="foldPanel timerFold">
+          <summary>更多设置与限制</summary>
+          <label class="fieldLabel compactLabel" for="timerTaskSelect">换一个事情类型</label>
+          <select id="timerTaskSelect" class="selectInput"></select>
+          <div class="durationGroup extraDurations" role="group" aria-label="更多番茄钟时长">
+            <button class="durationButton" data-minutes="5" type="button">5m</button>
+            <button class="durationButton" data-minutes="15" type="button">15m</button>
+            <button class="durationButton" data-minutes="45" type="button">45m</button>
+          </div>
+          <div class="timerReliability" id="timerReliability">
+            <strong>后台校准已开启</strong>
+            <span>返回页面时按目标结束时间自动补齐；iOS 长时间锁屏可能延迟提醒。</span>
+          </div>
+          <button class="textButton flushLeft" id="lowEnergyButton" type="button">低能量：切到 10 分钟</button>
+        </details>
+      </section>
+
+      <details class="todayBand foldPanel" open>
+        <summary id="todayTitle">今日计划</summary>
+        <div class="sectionHead">
+          <div>
+            <p class="eyebrow">Today</p>
+            <h2>今天把时间投到哪里</h2>
+          </div>
+          <span class="countPill" id="focusCount">0/3</span>
+        </div>
+        <div class="focusList" id="focusList"></div>
+      </details>
+
+      <details class="frankBand foldPanel" aria-labelledby="frankTitle" open>
+        <summary id="frankTitle">今日时间编排建议</summary>
+        <div class="sectionHead">
+          <div>
+            <p class="eyebrow">Schedule</p>
+            <h2>按计划安排番茄钟</h2>
+          </div>
+        </div>
+        <div class="coachGrid">
+          <article class="coachTile">
+            <span>今日主线</span>
+            <strong id="mainlineCoach">TODOmvp</strong>
+          </article>
+          <article class="coachTile">
+            <span>当前下一步</span>
+            <strong id="nextActionCoach">绑定任务后开始</strong>
+          </article>
+          <article class="coachTile">
+            <span>今日护栏</span>
+            <strong id="focusGuard">最多 3 件事</strong>
+          </article>
+        </div>
+        <div class="laneGrid" id="coachLanes" aria-label="今日编排"></div>
+        <label class="fieldLabel" for="interruptionInput">突然冒出来的事</label>
+        <div class="inlineCapture">
+          <input id="interruptionInput" class="textInput" type="text" placeholder="先记下来，不打断当前番茄钟" />
+          <button class="miniButton primary" id="captureInterruptionButton" type="button">收起</button>
+        </div>
+        <div class="interruptionList" id="interruptionList"></div>
+        <button class="textButton flushLeft" id="clearInterruptionsButton" type="button">清空干扰收集箱</button>
+      </details>
+
+      <section class="summaryBand" aria-labelledby="summaryTitle">
+        <div class="sectionHead">
+          <div>
+            <p class="eyebrow">Summary</p>
+            <h2 id="summaryTitle">状态总结</h2>
+          </div>
+          <button class="textButton" id="copySummaryButton" type="button">复制</button>
+        </div>
+        <textarea id="summaryText" class="summaryBox" rows="7" readonly></textarea>
+      </section>
+
+      <nav class="bottomNav" aria-label="主导航">
+        <a href="#timerTitle">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v5l3 2M9 2h6"/></svg>
+          番茄
+        </a>
+        <a href="#todayTitle">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h10M4 19h7"/></svg>
+          计划
+        </a>
+        <a href="#frankTitle">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 8h14M7 16h10"/></svg>
+          编排
+        </a>
+        <a href="#summaryTitle">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>
+          总结
+        </a>
+      </nav>
+    </main>
+
+    <dialog class="dialog" id="reviewDialog">
+      <form method="dialog" class="dialogBody" id="reviewForm">
+        <div class="sectionHead">
+          <div>
+            <p class="eyebrow">Review</p>
+            <h2>结束复盘</h2>
+          </div>
+          <button class="iconButton" value="cancel" type="submit" aria-label="关闭" title="关闭">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <label class="fieldLabel" for="doneInput">1. 这轮投入产出了什么</label>
+        <textarea id="doneInput" required rows="3" placeholder="例如：学完一节口语材料 / 写完一个功能"></textarea>
+        <label class="fieldLabel" for="blockedInput">2. 卡在哪里</label>
+        <textarea id="blockedInput" rows="2" placeholder="没有卡点就留空"></textarea>
+        <label class="fieldLabel" for="nextActionInput">3. 下一轮做什么</label>
+        <textarea id="nextActionInput" required rows="2" placeholder="例如：继续英语 25 分钟，完成一段口语跟读"></textarea>
+        <button class="primaryButton fullWidth" type="submit">保存复盘</button>
+      </form>
+    </dialog>
+
+    <script src="./app.js?v=8" type="module"></script>
+  </body>
+</html>
